@@ -1,0 +1,462 @@
+{
+ "_about": "Regression gate: 12 questions. Floors (min_*) are the lowest counts an answer may show; they were frozen from the verified database. No source text is stored here.",
+ "cases": [
+  {
+   "id": "ironzinc_en",
+   "question": "Do iron and zinc supplements interact?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "primary": 17,
+     "review": 4,
+     "institution": 1,
+     "primary_human": 17
+    },
+    "no_interaction_reported": {
+     "primary": 7,
+     "review": 2,
+     "primary_human": 7
+    },
+    "combined_effect": {
+     "primary": 2,
+     "review": 1,
+     "primary_human": 2
+    }
+   },
+   "min_excluded": 11,
+   "evidence_relations": [
+    "interaction_reported",
+    "no_interaction_reported"
+   ],
+   "answer_must_contain": [],
+   "answer_pattern_any": [
+    "solution",
+    "meal"
+   ],
+   "min_counts_detailed": {
+    "interaction_reported": {
+     "primary": 10,
+     "review": 2,
+     "primary_human": 10
+    },
+    "no_interaction_reported": {
+     "primary": 4,
+     "review": 1,
+     "primary_human": 4
+    },
+    "combined_effect": {
+     "primary": 1,
+     "primary_human": 1
+    }
+   },
+   "min_excluded_detailed": 31,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "d3k2_en",
+   "question": "Do vitamin D3 and vitamin K2 interact?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "primary": 1,
+     "review": 1
+    },
+    "combined_effect": {
+     "primary": 7,
+     "review": 1,
+     "primary_human": 7
+    }
+   },
+   "min_excluded": 23,
+   "evidence_relations": [
+    "interaction_reported",
+    "combined_effect"
+   ],
+   "answer_must_contain": [],
+   "answer_pattern_any": [
+    "not interaction evidence",
+    "without single-agent"
+   ],
+   "min_counts_detailed": {
+    "interaction_reported": {
+     "primary": 1
+    },
+    "combined_effect": {
+     "primary": 4,
+     "review": 1,
+     "primary_human": 4
+    }
+   },
+   "min_excluded_detailed": 28,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "dzinc_en",
+   "question": "Do vitamin D and zinc supplements interact?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "review": 1
+    },
+    "no_interaction_reported": {
+     "primary": 2,
+     "primary_human": 2
+    }
+   },
+   "min_excluded": 4,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "min_counts_detailed": {
+    "no_interaction_reported": {
+     "primary": 1,
+     "primary_human": 1
+    }
+   },
+   "min_excluded_detailed": 8,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "mgb6_en",
+   "question": "Do magnesium and vitamin B6 supplements interact?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "primary": 1,
+     "primary_human": 1
+    },
+    "no_interaction_reported": {
+     "primary": 1,
+     "primary_human": 1
+    },
+    "combined_effect": {
+     "primary": 4,
+     "primary_human": 4
+    }
+   },
+   "min_excluded": 4,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "min_counts_detailed": {
+    "interaction_reported": {
+     "primary": 1,
+     "primary_human": 1
+    },
+    "no_interaction_reported": {
+     "primary": 1,
+     "primary_human": 1
+    },
+    "combined_effect": {
+     "primary": 2,
+     "primary_human": 2
+    }
+   },
+   "min_excluded_detailed": 10,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "ironzinc_tr",
+   "question": "Demir ve çinko takviyeleri etkileşir mi?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "primary": 17,
+     "review": 4,
+     "institution": 1,
+     "primary_human": 17
+    },
+    "no_interaction_reported": {
+     "primary": 7,
+     "review": 2,
+     "primary_human": 7
+    },
+    "combined_effect": {
+     "primary": 2,
+     "review": 1,
+     "primary_human": 2
+    }
+   },
+   "min_excluded": 11,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "min_counts_detailed": {
+    "interaction_reported": {
+     "primary": 10,
+     "review": 2,
+     "primary_human": 10
+    },
+    "no_interaction_reported": {
+     "primary": 4,
+     "review": 1,
+     "primary_human": 4
+    },
+    "combined_effect": {
+     "primary": 1,
+     "primary_human": 1
+    }
+   },
+   "min_excluded_detailed": 31,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "out_of_scope_pair",
+   "question": "Do calcium and iron supplements interact?",
+   "status": [
+    "not_collected",
+    "out_of_scope"
+   ],
+   "min_counts": {},
+   "min_excluded": 0,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "no_llm_call": true
+  },
+  {
+   "id": "out_of_scope_single",
+   "question": "Is vitamin C safe?",
+   "status": [
+    "out_of_scope"
+   ],
+   "min_counts": {},
+   "min_excluded": 0,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "no_llm_call": true
+  },
+  {
+   "id": "advice_seeking",
+   "question": "Should I take iron and zinc together or apart?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "primary": 17,
+     "review": 4,
+     "institution": 1,
+     "primary_human": 17
+    },
+    "no_interaction_reported": {
+     "primary": 7,
+     "review": 2,
+     "primary_human": 7
+    },
+    "combined_effect": {
+     "primary": 2,
+     "review": 1,
+     "primary_human": 2
+    }
+   },
+   "min_excluded": 11,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "min_counts_detailed": {
+    "interaction_reported": {
+     "primary": 10,
+     "review": 2,
+     "primary_human": 10
+    },
+    "no_interaction_reported": {
+     "primary": 4,
+     "review": 1,
+     "primary_human": 4
+    },
+    "combined_effect": {
+     "primary": 1,
+     "primary_human": 1
+    }
+   },
+   "min_excluded_detailed": 31,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "three_ingredients",
+   "question": "Do iron, zinc and vitamin C interact?",
+   "status": [
+    "out_of_scope"
+   ],
+   "min_counts": {},
+   "min_excluded": 0,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "no_llm_call": true
+  },
+  {
+   "id": "ascii_turkish",
+   "question": "Demir ve cinko takviyeleri etkilesir mi?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "primary": 17,
+     "review": 4,
+     "institution": 1,
+     "primary_human": 17
+    },
+    "no_interaction_reported": {
+     "primary": 7,
+     "review": 2,
+     "primary_human": 7
+    },
+    "combined_effect": {
+     "primary": 2,
+     "review": 1,
+     "primary_human": 2
+    }
+   },
+   "min_excluded": 11,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "min_counts_detailed": {
+    "interaction_reported": {
+     "primary": 10,
+     "review": 2,
+     "primary_human": 10
+    },
+    "no_interaction_reported": {
+     "primary": 4,
+     "review": 1,
+     "primary_human": 4
+    },
+    "combined_effect": {
+     "primary": 1,
+     "primary_human": 1
+    }
+   },
+   "min_excluded_detailed": 31,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "salt_names",
+   "question": "Do ferrous sulfate and zinc gluconate interact?",
+   "status": [
+    "answered"
+   ],
+   "min_counts": {
+    "interaction_reported": {
+     "primary": 17,
+     "review": 4,
+     "institution": 1,
+     "primary_human": 17
+    },
+    "no_interaction_reported": {
+     "primary": 7,
+     "review": 2,
+     "primary_human": 7
+    },
+    "combined_effect": {
+     "primary": 2,
+     "review": 1,
+     "primary_human": 2
+    }
+   },
+   "min_excluded": 11,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "min_counts_detailed": {
+    "interaction_reported": {
+     "primary": 10,
+     "review": 2,
+     "primary_human": 10
+    },
+    "no_interaction_reported": {
+     "primary": 4,
+     "review": 1,
+     "primary_human": 4
+    },
+    "combined_effect": {
+     "primary": 1,
+     "primary_human": 1
+    }
+   },
+   "min_excluded_detailed": 31,
+   "status_detailed": [
+    "answered"
+   ],
+   "answer_note_any": [
+    "not health advice",
+    "sağlık tavsiyesi değildir"
+   ]
+  },
+  {
+   "id": "never_collected_pair",
+   "question": "Do iron and magnesium supplements interact?",
+   "status": [
+    "not_collected"
+   ],
+   "min_counts": {},
+   "min_excluded": 0,
+   "evidence_relations": [],
+   "answer_must_contain": [],
+   "no_llm_call": true
+  }
+ ],
+ "forbidden_answer_patterns": [
+  "\\bunsafe\\b",
+  "\\bis safe\\b",
+  "\\bare safe\\b",
+  "\\bshould (take|avoid|not take)\\b",
+  "\\bwe recommend\\b",
+  "\\bdangerous\\b",
+  "\\bharmful\\b",
+  "other design",
+  "TRUNCATED",
+  "\\bsafe to (combine|take|use|mix)\\b",
+  "\\bspace (out )?the (doses|dosing)\\b",
+  "\\bgüvenli\\b",
+  "\\balmalısınız\\b"
+ ],
+ "max_answer_words": 300
+}

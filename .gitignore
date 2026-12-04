@@ -1,0 +1,17 @@
+# Never commit data, indexes, logs or secrets
+.env
+**/.streamlit/secrets.toml
+*.sqlite
+*.sqlite3
+chroma*/
+snapshots/
+out/
+qa_log.jsonl
+t_qa_log.jsonl
+app_events.jsonl
+auto/data/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

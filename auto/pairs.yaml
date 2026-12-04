@@ -1,0 +1,5 @@
+# Extra pairs (added to the pairs in the live DB). Empty by default.
+# Example:
+# pairs:
+#   - [magnesium, zinc]
+pairs: []

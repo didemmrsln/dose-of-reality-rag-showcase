@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dose of Reality RAG Flow</title>
+<style>
+  :root{
+    --bg:#141414; --card:#141312; --line:#262220; --text:#EDE8E1; --muted:#A8A096; --dim:#8E867E;
+    --verm:#C8442C; --bronze:#B8976C; --blue:#7A8A94; --green:#8A9A7B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 20px 56px}
+  .eyebrow{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,4vw,38px);margin:10px 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);max-width:760px;margin:0 0 28px;font-size:15px}
+
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+  .why div{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;font-size:13.5px;color:var(--muted)}
+  .why b{display:block;font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+  .why .a b{color:var(--dim)} .why .b b{color:var(--verm)}
+
+  .lanes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;align-items:stretch}
+  .lane{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px 16px 18px;position:relative}
+  .lane h2{margin:0 0 2px;font-family:Georgia,serif;font-weight:400;font-size:20px}
+  .lane .tag{font:10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--bronze)}
+  .lane p.d{margin:6px 0 14px;color:var(--dim);font-size:12.5px}
+  .lane.r{border-color:#4a2a22} .lane.g{border-color:#4a2a22}
+  .rg{position:absolute;top:14px;right:14px;font:600 11px/1 ui-monospace,Menlo,monospace;color:#fff;background:var(--verm);padding:4px 7px;border-radius:2px;letter-spacing:.06em}
+
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:0 0 14px;position:relative}
+  .step:not(:last-child)::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:1px;background:var(--line)}
+  .dot{width:21px;height:21px;border-radius:50%;border:1px solid var(--bronze);color:var(--bronze);display:grid;place-items:center;font:11px/1 ui-monospace,Menlo,monospace;background:var(--bg)}
+  .step.end .dot{background:var(--bronze);color:#141414}
+  .st{font-size:14px;color:var(--text)}
+  .sd{font-size:12.5px;color:var(--dim);margin-top:1px}
+  .kind{display:inline-block;margin-left:6px;font:9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:3px 5px;border-radius:2px;vertical-align:middle;border:1px solid}
+  .k-code{color:var(--green);border-color:#3b4635}
+  .k-llm{color:var(--verm);border-color:#5a2c22}
+  .k-rule{color:var(--blue);border-color:#38424a}
+
+  .eval{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px 18px}
+  .eval h2{margin:0;font-family:Georgia,serif;font-weight:400;font-size:20px}
+  .evalgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .evalgrid div{border-top:1px solid var(--line);padding-top:10px}
+  .evalgrid b{display:block;font-size:13.5px;font-weight:600;margin-bottom:3px}
+  .evalgrid span{font-size:12.5px;color:var(--dim)}
+  .note{margin-top:12px;font-size:12px;color:var(--dim)}
+  .foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:11px/1.6 ui-monospace,Menlo,monospace;color:#736B63}
+  .arrow{display:none}
+  @media (max-width:860px){
+    .why{grid-template-columns:1fr}
+    .lanes{grid-template-columns:1fr}
+    .evalgrid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Dose of Reality · Part 2</div>
+  <h1>Where the R and the G sit</h1>
+  <p class="sub">Next question after the analysis: when supplements are taken together, do they help or get in each other's way? The answer should come from sources I can check, so I built the library first.</p>
+
+  <div class="why">
+    <div class="a"><b>A plain LLM</b>Answers from its training data or whatever it finds on the web. I can't tell which source a sentence came from.</div>
+    <div class="b"><b>This RAG</b>Answers only from sources I collected and verified, and every claim can be traced back to its source. It reduces hallucination; it doesn't remove it.</div>
+  </div>
+
+  <div class="lanes">
+    <section class="lane">
+      <div class="tag">Step 1 · before retrieval</div>
+      <h2>Build the library</h2>
+      <p class="d">Most of the work happens here.</p>
+      <ol class="steps">
+        <li class="step"><div class="dot">1</div><div><div class="st">Find candidate studies<span class="kind k-llm">AGENT</span></div><div class="sd">Collector agent searches PubMed and open sources for each supplement pair.</div></div></li>
+        <li class="step"><div class="dot">2</div><div><div class="st">Download the page itself<span class="kind k-code">CODE</span></div><div class="sd">A script saves the source text. The model never touches it.</div></div></li>
+        <li class="step"><div class="dot">3</div><div><div class="st">Exact-quote check<span class="kind k-code">CODE</span></div><div class="sd">Is the quote really in the downloaded text, word for word?</div></div></li>
+        <li class="step"><div class="dot">4</div><div><div class="st">Two judges<span class="kind k-llm">LLM</span></div><div class="sd">Does the text support the claim? Judged against a written codebook.</div></div></li>
+        <li class="step"><div class="dot">5</div><div><div class="st">Clean-up rules<span class="kind k-rule">RULES</span></div><div class="sd">Retracted papers out. Reports of the same study counted once. Reviews counted apart from primary studies.</div></div></li>
+        <li class="step end"><div class="dot">✓</div><div><div class="st">Verified database</div><div class="sd">Only claims that passed both checks.</div></div></li>
+      </ol>
+    </section>
+
+    <section class="lane r">
+      <span class="rg">R</span>
+      <div class="tag">Step 2</div>
+      <h2>Retrieval</h2>
+      <p class="d">Find the right evidence for the question.</p>
+      <ol class="steps">
+        <li class="step"><div class="dot">1</div><div><div class="st">Embed verified claims<span class="kind k-code">CODE</span></div><div class="sd">Stored in a vector database.</div></div></li>
+        <li class="step"><div class="dot">2</div><div><div class="st">Pick the evidence<span class="kind k-rule">RULES</span></div><div class="sd">Mix of relation types, at most two claims per study, at most 16 in total.</div></div></li>
+        <li class="step end"><div class="dot">3</div><div><div class="st">Standard or Detailed</div><div class="sd">Two verification levels. Detailed needs both judges to agree.</div></div></li>
+      </ol>
+    </section>
+
+    <section class="lane g">
+      <span class="rg">G</span>
+      <div class="tag">Step 3</div>
+      <h2>Generation</h2>
+      <p class="d">Write the answer, only from that evidence.</p>
+      <ol class="steps">
+        <li class="step"><div class="dot">1</div><div><div class="st">Answer from the evidence<span class="kind k-llm">LLM</span></div><div class="sd">No web search, no memory of its own.</div></div></li>
+        <li class="step"><div class="dot">2</div><div><div class="st">Fixed format</div><div class="sd">"N primary studies and M reviews reported…", with sources attached.</div></div></li>
+        <li class="step end"><div class="dot">3</div><div><div class="st">Or an honest "not found"</div><div class="sd">"No verified evidence in the scanned sources."</div></div></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="eval">
+    <div class="eyebrow">Step 4 · across all three</div>
+    <h2>Evaluation</h2>
+    <div class="evalgrid">
+      <div><b>Four-way comparison</b><span>Same questions to the RAG, Perplexity, a plain LLM and a no-abstract control. Claim-to-source check: RAG 10/16, Perplexity 7/14, plain LLM 5/14.</span></div>
+      <div><b>Judges from different model families</b><span>Four models from three companies judged the same claims. A written codebook raised agreement across all of them.</span></div>
+      <div><b>What it doesn't show</b><span>Small sample, early library, judges are LLMs too. A direction, not proof. Next: a human-labelled sample.</span></div>
+    </div>
+  </section>
+
+  <div class="foot">Faithfulness to sources, not scientific truth. Population-level literature mapping, not health advice.</div>
+</div>
+</body>
+</html>

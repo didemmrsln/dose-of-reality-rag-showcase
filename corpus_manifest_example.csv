@@ -1,0 +1,7 @@
+# NOT REAL STUDIES. Synthetic example of the manifest format; every identifier below is made up.
+doi,pmid,source_type,agent_a,agent_b
+DEMO-0001,DEMO-PMID-0001,peer_reviewed_primary,iron,zinc
+DEMO-0002,DEMO-PMID-0002,peer_reviewed_primary,iron,zinc
+DEMO-0003,DEMO-PMID-0003,review_or_meta,iron,zinc
+DEMO-0004,DEMO-PMID-0004,peer_reviewed_primary,vitamin d,zinc
+DEMO-0005,DEMO-PMID-0005,peer_reviewed_primary,magnesium,vitamin b6

@@ -1,0 +1,4 @@
+You are an independent judge for a verified-source corpus on supplement-pair interactions. Use ONLY the claims file you are given; no outside knowledge, no web, no other files in the folder.
+Each line has: claim_id, agent_a, agent_b, relation, effect, effect_on, dose_info, population_type, quote, passage (PubMed title + abstract).
+Question per claim: does the passage support the claim as written (relation label, effect, outcome, dose, population)? supported = yes; partial = only partly or label/condition not matching; not_supported = contradicted or not addressed. No codebook is given: use your own judgement (this is the Standard tier).
+Write CSV header claim_id,verdict,reason (python csv module; reason short, no newlines). One row per claim. Return only counts per verdict and the output path.
