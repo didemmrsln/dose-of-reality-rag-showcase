@@ -107,3 +107,12 @@ python run_checks.py                         # tests + 12-case gate (the floors 
 ## License
 
 Code: MIT (see `LICENSE`). Data: not distributed, no license applies.
+
+## More
+
+- Project page and short video: https://didemarslanyenihayat.ai.studio (open Dose of Reality, then the RAG tab)
+- Short report (PDF): https://didemarslanyenihayat.ai.studio/Dose_of_Reality_RAG_Short_Report.pdf
+- Live question page: https://dose-of-reality.streamlit.app
+- Analysis repository: https://github.com/didemmrsln/dose-of-reality
+
+Not health advice. This repository contains code and documentation only; the source texts and the verified database are not distributed.
