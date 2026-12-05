@@ -91,7 +91,7 @@ python run_checks.py                         # tests + 12-case gate (the floors 
 
 ## Limits
 
-- **Daily model-call cap.** The optional narrative is limited by `RAG2_LLM_DAILY_CAP` (default 30). The counter lives in process memory and resets when the service restarts.
+- **Daily narrative cap.** The optional narrative is limited to 30 narratives a day (each up to two model calls) by `RAG2_LLM_DAILY_CAP` (default 30). The counter lives in process memory and resets when the service restarts.
 - **No per-IP rate limit.** The cap is global.
 - **Question log is ephemeral** on the hosted service (`qa_log.jsonl` on temporary container disk).
 - **Scope.** Only the collected supplement pairs are answered; other pairs return "not collected". Most claims were judged from title and abstract; full text is used where open access allows.

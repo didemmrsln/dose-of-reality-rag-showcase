@@ -5,7 +5,7 @@ Nothing outside the allowlist was copied.
 
 **Scan result: CLEAN**
 
-Files copied: 47 · total size: 248,902 bytes
+Files copied: 47 · total size: 249,942 bytes
 
 ## Scan rules
 
@@ -13,6 +13,7 @@ Files copied: 47 · total size: 248,902 bytes
 - secrets files: `.env`, `secrets.toml` (only `*.example` allowed)
 - e-mail addresses, `/Users/` and `/home/` paths, the strings `didem` and `gmail` (case-insensitive)
   - exception: the exact author name `Didem Arslan Yenihayat` in files marked `[author]` in the allowlist (listed below)
+  - exception: in `README.md` files marked `[author]` only, these exact public links (listed below with file and line): `didemarslanyenihayat.ai.studio`, `github.com/didemmrsln/dose-of-reality`, `github.com/didemmrsln/dose-of-reality-rag-showcase`, `didemarslanyenihayat.ai.studio/Dose_of_Reality_RAG_Short_Report.pdf`; any longer path or other address is still a finding
 - databases and indexes: `.sqlite`/`.sqlite3`/`.db`, `chroma` folders, SQLite magic bytes; files over 1 MB; unexpected binaries
 - source-text traces: JSON/CSV/JSONL files containing `chunk_text`, `abstract`, `fulltext`, `full_text` or `passage`
 - long quotes: text in curly quotes/`&ldquo;…&rdquo;` over 300 characters, markdown blockquote lines over 300 characters, JSON/CSV field values over 300 characters
@@ -26,6 +27,12 @@ None.
 
 - `LICENSE`: 1×
 
+## Allowed author links
+
+- `README.md` · line 113: `didemarslanyenihayat.ai.studio`
+- `README.md` · line 114: `didemarslanyenihayat.ai.studio/Dose_of_Reality_RAG_Short_Report.pdf`
+- `README.md` · line 116: `github.com/didemmrsln/dose-of-reality`
+
 ## Rejected before copying
 
 None.
@@ -35,9 +42,8 @@ None.
 Lines with Turkish letters that remain on purpose: Turkish question detection, Turkish answer templates
 and labels, and Turkish test questions. Comments, docstrings and test messages are translated.
 
-- `api_server.py`: 1
 - `apply_audit.py`: 2
-- `ask.py`: 12
+- `ask.py`: 13
 - `followup.py`: 2
 - `reverify.py`: 1
 - `snapshot.py`: 1
@@ -55,13 +61,13 @@ and labels, and Turkish test questions. Comments, docstrings and test messages a
 | `JUDGE_PROMPT.md` | `rag2/JUDGE_PROMPT.md` |  | 848 |
 | `JUDGE_PROMPT_STD.md` | `rag2/JUDGE_PROMPT_STD.md` |  | 805 |
 | `LICENSE` | `showcase/rag/LICENSE` | author | 1,079 |
-| `README.md` | `showcase/rag/README.md` |  | 8,000 |
+| `README.md` | `showcase/rag/README.md` | author | 8,538 |
 | `RELATION_CODEBOOK_v1.1.md` | `rag2/RELATION_CODEBOOK.md` |  | 4,863 |
 | `agreement.py` | `showcase/translated/rag2/agreement.py` | translated | 4,269 |
-| `api_server.py` | `showcase/translated/rag2/api_server.py` | translated | 4,357 |
+| `api_server.py` | `showcase/translated/rag2/api_server.py` | translated | 4,441 |
 | `apply_audit.py` | `showcase/translated/rag2/apply_audit.py` | translated | 1,464 |
 | `apply_verdicts.py` | `showcase/translated/rag2/apply_verdicts.py` | translated | 3,110 |
-| `ask.py` | `showcase/translated/rag2/ask.py` | translated | 22,157 |
+| `ask.py` | `showcase/translated/rag2/ask.py` | translated | 22,575 |
 | `auto/core.py` | `showcase/translated/rag2/auto/core.py` | translated | 14,783 |
 | `auto/daily.py` | `showcase/translated/rag2/auto/daily.py` | translated | 13,255 |
 | `auto/freeze.py` | `showcase/translated/rag2/auto/freeze.py` | translated | 2,731 |

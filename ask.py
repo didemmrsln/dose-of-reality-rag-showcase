@@ -235,8 +235,12 @@ def not_found_text(lang, pair_label, excluded):
     return s + " This describes the scanned sources, not proof that no interaction exists. Behavioural/evidence summary, not health advice."
 
 
-def out_of_scope_text(lang, covered):
+def out_of_scope_text(lang, covered, n_ingredients=0):
     lst = "; ".join(covered)
+    if n_ingredients > 2:
+        if lang == "tr":
+            return f"Soruda ikiden fazla bileşen var; lütfen tek seferde bir çift sorun. Bu pilot şu bileşen çiftlerini kapsıyor: {lst}."
+        return f"The question names more than two ingredients; please ask about one pair at a time. This pilot covers these ingredient pairs: {lst}."
     if lang == "tr":
         return f"Bu pilot yalnızca şu bileşen çiftlerini kapsıyor: {lst}. Sorunuzda bu çiftlerden biri tespit edilemedi."
     return f"This pilot only covers these ingredient pairs: {lst}. None of them was detected in the question."
@@ -300,7 +304,7 @@ def call_llm(model, system, user):
     import anthropic
     if os.environ.get("RAG2_ENV"):   # .env is read only when given explicitly; no default path
         load_dotenv(os.environ["RAG2_ENV"])
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"], timeout=60)
     r = client.messages.create(model=model, max_tokens=int(os.environ.get("RAG2_MAX_TOKENS", "4000")), system=system,
                                messages=[{"role": "user", "content": user}])
     text = "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
@@ -312,7 +316,7 @@ def call_llm(model, system, user):
 def answer(question, db_path="corpus_rag2.sqlite", chroma_path="chroma_rag2", llm=None, model=DEFAULT_MODEL,
            use_llm=True, embedding_function=None, log=True, mode="detailed"):
     db.tier_col(mode)
-    con = db.connect(db_path)
+    con = db.connect(db_path, readonly=True)
     lang = detect_language(question)
     ing = detect_ingredients(question)
     result = {"question": question, "mode": mode, "lang": lang, "model": model if use_llm else None,
@@ -320,7 +324,7 @@ def answer(question, db_path="corpus_rag2.sqlite", chroma_path="chroma_rag2", ll
     extra = re.findall(OTHER_MENTIONS, question.lower())
     if len(ing) != 2 or extra:
         result.update(status="out_of_scope", pair=None, counts=None, evidence=[], warnings=[],
-                      answer=out_of_scope_text(lang, covered_pairs(con)))
+                      answer=out_of_scope_text(lang, covered_pairs(con), len(ing) + len(set(extra))))
     else:
         pairs = candidate_pairs(ing)
         label = f"{ing[0][0]} × {ing[1][0]}"

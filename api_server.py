@@ -4,12 +4,11 @@ The thin client (app.py) calls only these endpoints. Evidence logic, the embeddi
 no secret goes into the UI. If the contract changes, update api_server.py, app.py and smoke_test.py together.
 
 Environment variables: RAG2_DB, RAG2_CHROMA, RAG2_LOG, RAG2_EMBED=onnx (release), ANTHROPIC_API_KEY (only for the LLM narrative),
-RAG2_LLM_DAILY_CAP (default 30: at most this many LLM narratives per day; above it, 429).
+RAG2_LLM_DAILY_CAP (default 30: at most this many LLM narratives per day, each up to two model calls; above it, 429).
 """
 import datetime as dt
 import json
 import os
-import sqlite3
 from collections import Counter
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -19,6 +18,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 import ask
+import corpus_db as db
 import embed_corpus as ec
 import followup
 
@@ -43,7 +43,7 @@ async def lifespan(_app):
     yield
 
 
-app = FastAPI(title="Dose of Reality RAG2", version="1", lifespan=lifespan)
+app = FastAPI(title="Dose of Reality RAG2", version="1", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
 
 class Turn(BaseModel):
@@ -63,20 +63,20 @@ def _take_llm_slot():
     if _llm_count["day"] != today:
         _llm_count.update(day=today, n=0)
     if _llm_count["n"] >= LLM_CAP:
-        raise HTTPException(429, f"günlük LLM anlatısı sınırı doldu ({LLM_CAP}); kanıt özeti ve sayımlar LLM'siz çalışmaya devam eder")
+        raise HTTPException(429, f"daily narrative limit reached ({LLM_CAP}); the evidence summary and counts keep working without the model")
     _llm_count["n"] += 1
 
 
 @app.get("/")
 def root():
-    return {"service": "Dose of Reality RAG2", "endpoints": ["GET /health", "GET /stats", "POST /ask"], "docs": "/docs"}
+    return {"service": "Dose of Reality RAG2", "endpoints": ["GET /health", "GET /stats", "POST /ask"]}
 
 
 @app.get("/health")
 def health():
     if not os.path.exists(DB):
         raise HTTPException(503, "database not found")
-    con = sqlite3.connect(DB)
+    con = db.connect(DB, readonly=True)
     n = con.execute("select count(*) from claims").fetchone()[0]
     con.close()
     return {"ok": True, "claims": n, "llm_key_set": bool(os.environ.get("ANTHROPIC_API_KEY")),
@@ -103,10 +103,10 @@ def stats():
 def ask_endpoint(req: AskRequest):
     q = req.question.strip()
     if not q:
-        raise HTTPException(422, "empty question")
+        raise HTTPException(422, "question is empty")
     if req.use_llm:
         if not os.environ.get("ANTHROPIC_API_KEY"):
-            raise HTTPException(400, "use_llm=true needs ANTHROPIC_API_KEY set on the server")
+            raise HTTPException(400, "use_llm=true requires ANTHROPIC_API_KEY to be set on the server")
         _take_llm_slot()
     prev = [t.question for t in req.history[-5:]]
     return followup.answer_with_history(q, prev, DB, CHROMA, embedding_function=_embed(), use_llm=req.use_llm, mode=req.mode)
